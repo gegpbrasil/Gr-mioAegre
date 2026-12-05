@@ -2,13 +2,14 @@
 "grêmio": "Chapa Aegre",
 "total_mapeado": 445,
 "coordenacoes": {
-"Coordenação Geral": "Gestão, planejamento, representação, comunicação institucional, estrutura e regras",
-"Vice-Coordenação Geral": "Execução, tecnologia, inovação, infraestrutura e inventário",
+"Coordenação Geral": "Gestão, planejamento, representação, comunicação institucional, estrutura e regras (Gabriel Manoel)",
+"Vice-Coordenação Geral": "Execução, tecnologia, inovação, infraestrutura e inventário (Fernando Neto)",
 "Coordenação Comunitária": "Educação, apoio acadêmico, profissões, cidadania e voluntariado (Julla Milhomem Rocha)",
 "Coordenação Artística": "Cultura, arte, leitura, lazer, entretenimento e identidade escolar (Vaga)",
 "Coordenação Desportiva": "Esportes, torneios, jogos de mesa, e-sports e espaços esportivos (Vaga)",
 "Coordenação de Convivência Escolar": "Respeito, acolhimento, inclusão, comportamento e zelo pelo patrimônio (Geovani Andrade)",
-"Coordenação de Saúde e Sustentabilidade": "Meio ambiente, sustentabilidade, saúde mental e bem-estar (Kaio Guilherme)"
+"Coordenação de Saúde e Sustentabilidade": "Meio ambiente, sustentabilidade, saúde mental e bem-estar (Kaio Guilherme)",
+"Coordenação de comunicação": "Comunicação com tecnologia e organização pelo avanço (Ryan Brito)"
 },
 "propostas": [
 { "numero": 1, "titulo": "Criar um mural com dicas de estudo", "eixo": "Educação e aprendizagem", "coordenacao": "Coordenação de Comunicação" },
