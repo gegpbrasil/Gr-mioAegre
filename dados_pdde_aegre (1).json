@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "titulo": "Portal de Dados Simplificados da AEGRE",
+    "descricao": "Dados informados sobre repasses do PDDE Paulista e do PDDE Nacional da EE Professor Maurício Antunes Ferraz.",
+    "ultima_atualizacao": "2026-12-15",
+    "exercicio_detalhado": 2026,
+    "moeda": "BRL",
+    "observacao": "Base organizada a partir de consultas e dados fornecidos. Valores não foram verificados independentemente nesta publicação."
+  },
+  "escola": {
+    "nome": "EE Professor Maurício Antunes Ferraz",
+    "codigo_escola": "35009131",
+    "codigo_diretoria": "10606",
+    "cie": "9131",
+    "municipio": "São Bernardo do Campo",
+    "uf": "SP",
+    "rede": "Administração Pública Estadual",
+    "tipo": "Estadual",
+    "alunos": {
+      "ensino_fundamental": 425,
+      "ensino_medio": 417,
+      "total": 842
+    },
+    "unidade_executora": {
+      "nome": "APM da EE Professor Maurício Antunes Ferraz",
+      "situacao_receita_federal": "Ativa",
+      "mandato_inicio": "2025-06-29",
+      "mandato_fim": "2027-06-29",
+      "cadastro": "A consulta informou que não havia pendência cadastral relacionada à vigência do mandato."
+    }
+  },
+  "pdde_paulista": {
+    "descricao": "Repasses estaduais informados na consulta da escola.",
+    "historico_anual": [
+      {
+        "ano": 2019,
+        "total": 115600.0
+      },
+      {
+        "ano": 2020,
+        "total": 85125.0
+      },
+      {
+        "ano": 2021,
+        "total": 97149.5
+      },
+      {
+        "ano": 2022,
+        "total": 6996.9
+      },
+      {
+        "ano": 2023,
+        "total": 0.0
+      },
+      {
+        "ano": 2024,
+        "total": 0.0
+      },
+      {
+        "ano": 2025,
+        "total": 104975.0
+      },
+      {
+        "ano": 2026,
+        "total": 107010.0
+      }
+    ],
+    "total_historico_informado": 516856.4,
+    "repasses_por_programa": [
+      {
+        "programa": "PDDE Paulista - Manutenção",
+        "valores": {
+          "2019": 115600.0
+        }
+      },
+      {
+        "programa": "PDDE Paulista PE - COVID",
+        "valores": {
+          "2020": 4725.0,
+          "2021": 5110.0,
+          "2022": 6996.9
+        }
+      },
+      {
+        "programa": "PDDE Paulista PE - Manutenção",
+        "valores": {
+          "2020": 80400.0,
+          "2021": 53600.0
+        }
+      },
+      {
+        "programa": "PDDE Paulista PE - Kit CMSP",
+        "valores": {
+          "2021": 29988.0
+        }
+      },
+      {
+        "programa": "PDDE Paulista PE - Contabilidade",
+        "valores": {
+          "2021": 1646.0
+        }
+      },
+      {
+        "programa": "PDDE Paulista - Descartáveis",
+        "valores": {
+          "2021": 952.5
+        }
+      },
+      {
+        "programa": "PDDE Paulista PE - Dignidade Íntima",
+        "valores": {
+          "2021": 5853.0
+        }
+      },
+      {
+        "programa": "PDDE Custeio",
+        "valores": {
+          "2025": 95980.0,
+          "2026": 107010.0
+        }
+      },
+      {
+        "programa": "PDDE Capital",
+        "valores": {
+          "2025": 8995.0
+        }
+      }
+    ],
+    "nota": "As linhas zeradas ou sem valor informado foram omitidas da lista por programa. O histórico anual preserva os totais apresentados na consulta."
+  },
+  "pdde_nacional": {
+    "exercicio": 2026,
+    "status_consulta": {
+      "uex": "Não foi identificada suspensão ativa por prestação de contas para a escola no exercício consultado.",
+      "ressalva": "A ausência de suspensão ativa não comprova a regularidade de todas as obrigações no SiGPC.",
+      "adesao_eex": "A consulta informou adesão da Entidade Executora ao PDDE em 2026, em 2026-03-20."
+    },
+    "programas": [
+      {
+        "nome": "PDDE Básico",
+        "parcelas": [
+          {
+            "parcela": "1ª parcela",
+            "custeio": 7548.0,
+            "capital": 1887.0,
+            "total_pago": 9435.0,
+            "data_pagamento": "2026-10-16"
+          },
+          {
+            "parcela": "2ª parcela",
+            "custeio": 7548.0,
+            "capital": 1887.0,
+            "total_pago": 9435.0,
+            "data_pagamento": "2026-10-16"
+          }
+        ],
+        "total_custeio": 15096.0,
+        "total_capital": 3774.0,
+        "total_pago": 18870.0
+      },
+      {
+        "nome": "PDDE Qualidade - Educação Conectada 2026 (P1)",
+        "parcelas": [
+          {
+            "parcela": "Primeira parcela",
+            "custeio": 3892.0,
+            "capital": 0.0,
+            "total_pago": 3892.0,
+            "data_pagamento": "2026-10-26"
+          }
+        ],
+        "total_custeio": 3892.0,
+        "total_capital": 0.0,
+        "total_pago": 3892.0
+      }
+    ],
+    "total_custeio": 18988.0,
+    "total_capital": 3774.0,
+    "total_pago": 22762.0
+  },
+  "resumo_2026": {
+    "pdde_paulista_informado": 107010.0,
+    "pdde_nacional_pago": 22762.0,
+    "total_registrado_nas_consultas": 129772.0,
+    "nota": "Soma dos valores informados para o exercício de 2026. Não representa necessariamente saldo disponível nem total executado."
+  },
+  "conceitos": {
+    "repasse": "Valor transferido ou pago à unidade executora, conforme o registro consultado.",
+    "custeio": "Recursos destinados a despesas de manutenção e funcionamento, conforme as regras do programa.",
+    "capital": "Recursos destinados à aquisição de bens permanentes, conforme as regras do programa.",
+    "execucao": "Utilização dos recursos em despesas realizadas.",
+    "saldo": "Valor que permanece nas contas vinculadas, sujeito às regras e destinações do programa.",
+    "prestacao_de_contas": "Comprovação da utilização dos recursos e cumprimento das obrigações do programa."
+  },
+  "avisos": [
+    "Recebimento, execução e saldo bancário são informações diferentes e não devem ser somadas como se fossem a mesma coisa.",
+    "Os valores de 2026 do PDDE Paulista e do PDDE Nacional foram obtidos de consultas diferentes.",
+    "A consulta do PDDE Paulista apresenta zero em 2023 e 2024; isso não prova, isoladamente, que a escola não recebeu nenhum outro tipo de recurso nesses anos.",
+    "Não foram incluídos números de contas bancárias nem saldos individualizados por conta.",
+    "O portal é informativo e não substitui os documentos oficiais, as consultas do FNDE ou da Secretaria da Educação."
+  ],
+  "fontes": [
+    {
+      "nome": "Consulta de repasses do PDDE Paulista fornecida para organização do portal",
+      "tipo": "Dados fornecidos pelo responsável pelo projeto"
+    },
+    {
+      "nome": "Consulta PDDE/FNDE da EE Professor Maurício Antunes Ferraz fornecida para organização do portal",
+      "tipo": "Dados fornecidos pelo responsável pelo projeto"
+    }
+  ]
+}
