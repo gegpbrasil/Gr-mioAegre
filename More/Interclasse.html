@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placar Interclasse</title>
+<style>
+:root{
+--bg:#1f2125;--card:#2d2f34;--inner:#37393e;
+--text:#f1f3f4;--muted:#bdc1c6;--blue:#8ab4f8;
+--green:#34a853;--yellow:#fbbc04;--red:#ea4335;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px 8px;min-height:100vh}
+.container{width:100%;max-width:650px;margin:auto;display:flex;flex-direction:column;gap:16px}
+.nav{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.pill{background:var(--card);color:var(--muted);padding:10px 16px;border-radius:20px;font-size:.85rem;border:1px solid #3c4043;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.pill.active{background:#3c404d;color:var(--blue);border-color:var(--blue)}
+.pill.highlight{border-color:var(--yellow);color:var(--yellow)}
+.section{display:none;flex-direction:column;gap:16px}
+.section.active{display:flex}
+.cat-header{font-size:1.05rem;font-weight:bold;color:var(--blue)}
+.card{background:var(--card);border-radius:16px;padding:16px;border:1px solid #3c4043}
+.tournament{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.badge{background:var(--green);color:white;font-size:.7rem;font-weight:bold;padding:5px 10px;border-radius:12px}
+.badge.warning{background:var(--yellow);color:#222}
+.badge.danger{background:var(--red)}
+.score{display:flex;justify-content:space-around;align-items:center;text-align:center;background:var(--inner);padding:16px 8px;border-radius:12px;gap:8px}
+.team{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
+.team-icon{width:44px;height:44px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:bold;border:2px solid #555;font-size:.9rem}
+.team-icon.winner{border-color:var(--yellow);color:var(--yellow);background:#3c3216}
+.team-name{font-size:.9rem;font-weight:600}
+.goals{font-size:1.8rem;font-weight:bold;white-space:nowrap}
+.score-info{font-size:.72rem;color:var(--muted);margin-top:4px}
+.champion{font-size:.78rem;color:var(--yellow);font-weight:bold;margin-top:3px}
+.match{margin-top:20px;padding-top:15px;border-top:1px solid #45474d}
+.match-title{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:10px}
+.details{margin-top:13px}
+.details summary{cursor:pointer;color:var(--blue);font-size:.85rem;font-weight:600;padding:8px 0}
+.period{font-size:.78rem;color:var(--blue);font-weight:bold;margin:12px 0 7px}
+.event{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--inner);padding:10px 11px;border-radius:8px;margin-bottom:7px;font-size:.82rem;line-height:1.35}
+.event .time{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.event .description{text-align:right}
+.note{background:#44351e;color:#ffda83;padding:11px;border-radius:9px;font-size:.8rem;line-height:1.5;margin-top:10px}
+.note.red{background:#482728;color:#ffaaaa}
+.old-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.old-row{background:var(--inner);border-radius:8px;padding:11px;display:flex;justify-content:space-between;gap:8px;font-size:.82rem}
+.old-row strong{color:var(--blue)}
+.champion-box{background:#3c3216;border:1px solid #80651d;border-radius:12px;padding:14px;margin-bottom:13px;text-align:center}
+.champion-box .trophy{font-size:1.6rem}
+.champion-box h3{color:var(--yellow);margin:5px 0}
+.champion-box p{font-size:.8rem;color:var(--muted)}
+@media(max-width:480px){
+body{padding:12px 6px}
+.card{padding:12px}
+.team-icon{width:38px;height:38px;font-size:.8rem}
+.team-name{font-size:.82rem}
+.goals{font-size:1.5rem}
+.cat-header{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav class="nav">
+<button class="pill active" onclick="switchTab('todos',this)">🏆 Visão Geral</button>
+<button class="pill highlight" onclick="switchTab('final-ano',this)">🔥 Final de Ano</button>
+<button class="pill" onclick="switchTab('em',this)">Meio de Ano (9º e EM)</button>
+<button class="pill" onclick="switchTab('78',this)">Meio de Ano (7º e 8º)</button>
+<button class="pill" onclick="switchTab('6',this)">Meio de Ano (6º)</button>
+</nav>
+
+<!-- FINAL DE ANO -->
+<section id="sec-final-ano" class="section active">
+<div class="cat-header">🔥 Interclasse de Final de Ano</div>
+<div class="card">
+<div class="tournament">
+<span>08/12 • Registro das partidas</span>
+<span class="badge">7 JOGOS</span>
+</div>
+<div id="jogos"></div>
+</div>
+</section>
+
+<!-- MEIO DE ANO: ENSINO MÉDIO -->
+<section id="sec-em" class="section">
+<div class="cat-header">⚽ Interclasse de Meio de Ano — 9º e Ensino Médio</div>
+<div class="card">
+<div class="tournament"><span>Final • 27/07</span><span class="badge">ENCERRADO</span></div>
+
+<div class="champion-box">
+<div class="trophy">🏆</div>
+<h3>3º B</h3>
+<p>CAMPEÃO • 9º ANO E ENSINO MÉDIO</p>
+</div>
+
+<div class="score">
+<div class="team"><div class="team-icon">1A</div><div class="team-name">1º A</div><div class="champion">Vice-campeão</div></div>
+<div><div class="score-info">Final</div><div class="goals">N/A</div></div>
+<div class="team"><div class="team-icon winner">3B</div><div class="team-name">3º B</div><div class="champion">🏆 Campeão</div></div>
+</div>
+
+<div class="old-list">
+<div class="old-row">9º A × 1º A <strong>Vitória 1º A</strong></div>
+<div class="old-row">9º B × 1º B <strong>Vitória 9º B</strong></div>
+<div class="old-row">9º C × 1º C <strong>Vitória 1º C</strong></div>
+<div class="old-row">2º A × 3º A <strong>Vitória 3º A</strong></div>
+<div class="old-row">2º B × 3º B <strong>Vitória 3º B</strong></div>
+<div class="old-row">2º C × 3º C <strong>Vitória 2º C</strong></div>
+<div class="old-row">1º A × 9º B <strong>Vitória 1º A</strong></div>
+<div class="old-row">1º C × 3º A <strong>Vitória 1º C</strong></div>
+<div class="old-row">3º B × 2º C <strong>Vitória 3º B</strong></div>
+<div class="old-row">1º A × 2º D <strong>Vitória 1º A</strong></div>
+<div class="old-row">1º C × 3º B <strong>Vitória 3º B</strong></div>
+</div>
+</div>
+</section>
+
+<!-- MEIO DE ANO: 7º E 8º -->
+<section id="sec-78" class="section">
+<div class="cat-header">🏀 Interclasse de Meio de Ano — 7º e 8º Ano</div>
+<div class="card">
+<div class="tournament"><span>Final • 28/07</span><span class="badge">ENCERRADO</span></div>
+
+<div class="champion-box">
+<div class="trophy">🏆</div>
+<h3>7º B</h3>
+<p>CAMPEÃO • 7º E 8º ANO</p>
+</div>
+
+<div class="score">
+<div class="team"><div class="team-icon">8B</div><div class="team-name">8º B</div></div>
+<div><div class="score-info">Final</div><div class="goals">N/A</div></div>
+<div class="team"><div class="team-icon winner">7B</div><div class="team-name">7º B</div><div class="champion">🏆 Campeão</div></div>
+</div>
+
+<div class="old-list">
+<div class="old-row">7º A × 7º C <strong>Vitória 7º C</strong></div>
+<div class="old-row">7º B × 7º D <strong>Vitória 7º B</strong></div>
+<div class="old-row">8º A × 8º B <strong>Vitória 8º B (W.O.)</strong></div>
+<div class="old-row">7º C × 7º B <strong>Vitória 7º B</strong></div>
+<div class="old-row">8º B × 8º C <strong>Vitória 8º B</strong></div>
+</div>
+</div>
+</section>
+
+<!-- MEIO DE ANO: 6º -->
+<section id="sec-6" class="section">
+<div class="cat-header">🏐 Interclasse de Meio de Ano — 6º Ano</div>
+<div class="card">
+<div class="tournament"><span>Final • 28/07</span><span class="badge">ENCERRADO</span></div>
+
+<div class="champion-box">
+<div class="trophy">🏆</div>
+<h3>6º B</h3>
+<p>CAMPEÃO • 6º ANO</p>
+</div>
+
+<div class="score">
+<div class="team"><div class="team-icon">6C</div><div class="team-name">6º C</div></div>
+<div><div class="score-info">Final</div><div class="goals">N/A</div></div>
+<div class="team"><div class="team-icon winner">6B</div><div class="team-name">6º B</div><div class="champion">🏆 Campeão</div></div>
+</div>
+
+<div class="old-list">
+<div class="old-row">6º A × 6º C <strong>Vitória 6º C</strong></div>
+<div class="old-row">6º B × 6º D <strong>Vitória 6º B</strong></div>
+</div>
+</div>
+</section>
+
+</div>
+
+<script>
+const jogos = [
+{
+a:"6º A",b:"6º B",ga:2,gb:4,status:"ENCERRADO",
+t1:[["Sem minuto informado","0 a 1"],["Sem minuto informado","0 a 2"],["Sem minuto informado","0 a 3"]],
+t2:[["Início do 2º tempo","2T"],["Sem minuto informado","1 a 3"],["Sem minuto informado","1 a 4"],["Sem minuto informado","2 a 4"]],
+nota:"Partida encerrada normalmente."
+},
+{
+a:"7º A",b:"8º C",ga:0,gb:4,status:"ENCERRADO",
+t1:[["7 min","0 a 1"],["Ocorrência","Jogador fora"]],
+t2:[["10 min","0 a 2"],["11 min","0 a 3"],["14 min","0 a 4"]]
+},
+{
+a:"6º C",b:"6º D",ga:2,gb:2,status:"ENCERRADO",
+t1:[["0 min","1 a 0"],["1 min","1 a 1"],["2 min","1 a 2"],["2 min","2 a 2"]],
+t2:[["2º tempo","Nenhum gol"]],
+nota:"Encerrado."
+},
+{
+a:"7º B",b:"8º B",ga:2,gb:1,status:"INTERROMPIDO",
+t1:[["5 min","1 a 0 (Pênalti)"]],
+t2:[["9 min","2 a 0"],["10 min","2 a 1"]],
+nota:"Jogo paralisado devido à chuva, vitória do 7º B."
+},
+{
+a:"6º C",b:"6º A",ga:0,gb:2,status:"CONFLITO",
+t1:[["1 min","0 a 1"],["4 min","0 a 2"],["Registro original","0 a 2"]],
+t2:[["Ocorrência","Jogador expulso"],["Encerramento","Jogo encerrado por conflito"]],
+nota:"Jogo encerrado por conflito após expulsão de um jogador.",
+danger:true
+},
+{
+a:"7º C",b:"8º A",ga:0,gb:3,status:"ENCERRADO",
+t1:[["Primeiros segundos","0 a 1"]],
+t2:[["11 min","0 a 2 (Pênalti)"],["13 min","0 a 3"]]
+},
+{
+a:"6º B",b:"6º D",ga:6,gb:0,status:"ENCERRADO",
+t1:[["1º tempo","1 a 0"],["1º tempo","2 a 0"],["1º tempo","3 a 0"],["1º tempo","4 a 0"]],
+t2:[["2º tempo","5 a 0"],["2º tempo","6 a 0"]]
+}
+];
+
+function criarEventos(eventos){
+return eventos.map(e=>`
+<div class="event">
+<span class="time">${e[0]}</span>
+<span class="description">${e[1]}</span>
+</div>`).join("");
+}
+
+const area=document.getElementById("jogos");
+
+jogos.forEach((j,i)=>{
+let statusClass=j.status==="INTERROMPIDO"?"warning":j.status==="CONFLITO"?"danger":"";
+let statusLabel=j.status==="CONFLITO"?"ENCERRADO POR CONFLITO":j.status;
+
+area.innerHTML+=`
+<div class="match">
+<div class="match-title">
+<span>Partida ${String(i+1).padStart(2,"0")}</span>
+<span class="badge ${statusClass}">${statusLabel}</span>
+</div>
+<div class="score">
+<div class="team">
+<div class="team-icon">${j.a.replace("º","")}</div>
+<div class="team-name">${j.a}</div>
+</div>
+<div>
+<div class="goals">${j.ga} : ${j.gb}</div>
+<div class="score-info">Placar registrado</div>
+</div>
+<div class="team">
+<div class="team-icon">${j.b.replace("º","")}</div>
+<div class="team-name">${j.b}</div>
+</div>
+</div>
+<details class="details" open>
+<summary>📋 Súmula e detalhes da partida</summary>
+<div class="period">1º TEMPO</div>
+${criarEventos(j.t1)}
+<div class="period">2º TEMPO</div>
+${criarEventos(j.t2)}
+${j.nota?`<div class="note ${j.danger?'red':''}">${j.nota}</div>`:""}
+</details>
+</div>`;
+});
+
+function switchTab(target,button){
+document.querySelectorAll(".pill").forEach(p=>p.classList.remove("active"));
+button.classList.add("active");
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+if(target==="todos"){
+document.querySelectorAll(".section").forEach(s=>s.classList.add("active"));
+}else{
+document.getElementById("sec-"+target).classList.add("active");
+}
+}
+</script>
+</body>
+</html>
