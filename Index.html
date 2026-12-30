@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grêmio Aegre | Grêmio Estudantil</title>
+    <style>
+        :root {
+            --primary: #0A4356;
+            --primary-light: #11607a;
+            --accent: #4CDA98;
+            --accent-hover: #3eb87f;
+            --bg-dark: #0f141a;
+            --bg-card: #182029;
+            --bg-card-alt: #1f2a36;
+            --text: #ffffff;
+            --text-sub: #b0c4de;
+            --alert: #4CDA98; /* Alterado para a cor de vitória/sucesso */
+            --gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Banner de Vitória */
+        .election-banner {
+            background: linear-gradient(90deg, #11607a, #0A4356, #4CDA98);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Header & Nav com Glassmorphism */
+        header {
+            background-color: rgba(10, 67, 86, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .logo-svg {
+            width: 55px;
+            height: 55px;
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--text);
+            text-transform: uppercase;
+        }
+
+        .slogan {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Hero / Bio Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-card) 100%);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(76, 218, 152, 0.3);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 218, 152, 0.1) 0%, transparent 60%);
+            z-index: 0;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            color: var(--text-sub);
+        }
+
+        .badge-zero {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 800;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(76, 218, 152, 0.4);
+        }
+
+        /* Placar de Vitória */
+        .victory-card {
+            background: linear-gradient(135deg, var(--bg-card-alt) 0%, var(--primary) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3.5rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 10px 25px rgba(76, 218, 152, 0.2);
+            text-align: center;
+        }
+
+        .victory-card h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .results-bar-container {
+            background-color: var(--bg-dark);
+            border-radius: 20px;
+            height: 35px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            margin: 1.5rem 0 1rem 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bar-aegre {
+            background: linear-gradient(90deg, #3eb87f, var(--accent));
+            height: 100%;
+            width: 68.3%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .bar-vincere {
+            background: #ff4757;
+            height: 100%;
+            width: 31.7%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .mandate-info {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+
+        /* Cronograma Eleitoral */
+        .cronograma {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3.5rem;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cronograma h3 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .timeline-item {
+            background: var(--bg-card-alt);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .timeline-item.active {
+            background: linear-gradient(135deg, rgba(76, 218, 152, 0.2), var(--bg-card-alt));
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .timeline-item strong {
+            display: block;
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+        }
+
+        /* Eixos e Propostas */
+        .eixo-title {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(76, 218, 152, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .propostas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .btn-more-container {
+            text-align: center;
+            width: 100%;
+            margin: 3rem 0;
+        }
+
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent) 0%, #2b9e69 100%);
+            color: var(--bg-dark);
+            font-weight: 800;
+            padding: 16px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(76, 218, 152, 0.3);
+        }
+        
+        .btn-more:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(76, 218, 152, 0.5);
+            color: var(--bg-dark);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(76, 218, 152, 0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card-header h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .card-slogan {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+            font-style: italic;
+        }
+
+        .card-body {
+            font-size: 1rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-plan-b {
+            background-color: rgba(255, 183, 77, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            border-left: 4px solid #ffb74d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-plan-b strong {
+            color: #ffb74d;
+        }
+
+        /* Ciência por trás */
+        .ciencia {
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-dark) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 5rem;
+            border: 1px solid rgba(76, 218, 152, 0.3);
+            text-align: center;
+        }
+
+        .ciencia h3 {
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .ciencia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .ciencia-item {
+            background: var(--bg-card-alt);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            border-top: 3px solid var(--primary-light);
+            transition: all 0.3s;
+        }
+        
+        .ciencia-item:hover {
+            background: var(--primary);
+            border-top-color: var(--accent);
+        }
+
+        .ciencia-item strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Botão Flutuante Instagram */
+        .fab-insta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fab-insta:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .fab-insta svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+            border-top: 4px solid var(--accent);
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        footer h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .hero { padding: 2rem 1rem; }
+            .ciencia { padding: 2rem 1rem; }
+            .fab-insta { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+            .fab-insta svg { width: 24px; height: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Eleição Encerrada / Vitória -->
+    <div class="election-banner">
+        🎉 RESULTADO OFICIAL: A CHAPA AEGRE É A VENCEDORA DO GRÊMIO ESTUDANTIL! 🎉
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <!-- Vetor SVG Recriado fiel à foto do perfil (Degraus e seta no centro) -->
+            <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Parte Verde Superior -->
+                <path d="M 35 15 L 65 15 L 65 30 L 75 30 L 75 45 L 25 45 L 25 30 L 35 30 Z" fill="#4CDA98"/>
+                <!-- Parte Azul Escura (Pernas do A) -->
+                <path d="M 25 45 L 75 45 L 75 60 L 85 60 L 85 75 L 15 75 L 15 60 L 25 60 Z" fill="#0A4356"/>
+                <!-- Seta Branca Central (Vazada/Sobreposta) -->
+                <path d="M 50 35 L 65 55 L 55 55 L 55 75 L 45 75 L 45 55 L 35 55 Z" fill="#FFFFFF"/>
+            </svg>
+            <h1>CHAPA AEGRE</h1>
+        </div>
+        <p class="slogan">⚡ Le pouvoir d'agir — A sua voz importa e nós vamos ouvi-la!</p>
+        <nav>
+            <ul>
+                <li><a href="#convivencia">🤝 Convivência</a></li>
+                <li><a href="#infraestrutura">🏫 Infraestrutura</a></li>
+                <li><a href="#esportes">⚽ Esportes</a></li>
+                <li><a href="#cultura">🎨 Cultura</a></li>
+                <li><a href="#tecnologia">📲 Tecnologia</a></li>
+                <li><a href="#pedagogico">🎓 Pedagógico</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Apresentação -->
+        <section class="hero">
+            <span class="badge-zero">🏆 Eleitos para a Gestão 2027/2028</span>
+            <h2>O Grêmio que faz acontecer com o que a escola já tem!</h2>
+            <p>Obrigado pelo voto de confiança! Nossa gestão será pautada pela responsabilidade, transparência e viabilidade. Faremos um mandato histórico na <strong>E.E. Maurício Antunes Ferraz</strong>.</p>
+        </section>
+
+        <!-- Placar do Resultado -->
+        <section class="victory-card reveal">
+            <h3>🏆 Eleições 2026 - Resultado Oficial (10/11)</h3>
+            <p>Com imensa alegria, anunciamos a vitória da Chapa Aegre na votação final!</p>
+            
+            <div class="results-bar-container">
+                <div class="bar-aegre">AEGRE: 68,3%</div>
+                <div class="bar-vincere">Vincere: 31,7%</div>
+            </div>
+
+            <p class="mandate-info">
+                🗓️ <strong>Período de Gestão Oficial:</strong> 11/02/2027 até 2028
+            </p>
+        </section>
+
+        <!-- Cronograma de Eleição -->
+        <section class="cronograma">
+            <h3>📅 Cronograma Eleitoral Concluído</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Inscrição das Chapas</strong>
+                    05/10 a 09/10/2026
+                </div>
+                <div class="timeline-item">
+                    <strong>Campanha Eleitoral</strong>
+                    19/10 a 22/10/2026
+                </div>
+                <div class="timeline-item">
+                    <strong>Votação Realizada</strong>
+                    10/11/2026
+                </div>
+                <div class="timeline-item active">
+                    <strong>🏆 Posse da Chapa Aegre</strong>
+                    11/02/2027
+                </div>
+            </div>
+        </section>
+
+        <!-- EIXO 1 -->
+        <h3 class="eixo-title" id="convivencia">🤝 Eixo: Convivência e Clima</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>1. Zonas de Descompressão</h4>
+                    <span class="card-slogan">"Descanso real pra resetar a mente antes da próxima aula!"</span>
+                </div>
+                <div class="card-body">Lounge de pufes reciclados no pátio para você relaxar de verdade antes de voltar pra aula.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Jogos de mesa no refeitório.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>2. Círculos Restaurativos</h4>
+                    <span class="card-slogan">"Resolver treta no diálogo, sem humilhação e com escuta ativa."</span>
+                </div>
+                <div class="card-body">Roda de conversa para mediar conflitos, garantindo que você resolva brigas com respeito e sem punição injusta.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Caixa anônima para relatar bullying.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>3. Caixas de Cuidado Íntimo</h4>
+                    <span class="card-slogan">"Nenhuma aluna perde aula por falta de absorvente ou item de higiene."</span>
+                </div>
+                <div class="card-body">Caixinhas com absorventes de graça nos banheiros femininos para você ter socorro rápido e dignidade sempre.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Kits de emergência no Grêmio.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>4. Padrinhos & Madrinhas</h4>
+                    <span class="card-slogan">"Chegou na escola ou mudou de ciclo? A gente segura sua mão!"</span>
+                </div>
+                <div class="card-body">Alunos mais velhos ajudando os novatos, assim você não fica perdido ou com medo nos primeiros dias.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Guia digital de sobrevivência escolar.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>5. Ouvidoria Estudantil</h4>
+                    <span class="card-slogan">"Sua voz não fica no vácuo: reuniões mensais com prestação de contas."</span>
+                </div>
+                <div class="card-body">Urnas para você reclamar; o Grêmio cobra a diretoria e traz a resposta direto para você.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Mural de respostas no recreio.</div>
+            </div>
+        </div>
+
+        <!-- EIXO 2 -->
+        <h3 class="eixo-title" id="infraestrutura">🏫 Eixo: Infraestrutura e Espaços</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>6. Mapa Visual da Escola</h4>
+                    <span class="card-slogan">"Ninguém mais perdido! Escola sinalizada, bonita e acolhedora."</span>
+                </div>
+                <div class="card-body">Faixas coloridas e placas nas paredes para você achar qualquer sala ou laboratório fácil e sem estresse.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Mapa digital no celular.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>7. Rotas Acessíveis de Emergência</h4>
+                    <span class="card-slogan">"Acessibilidade de verdade para todos transitarem em paz."</span>
+                </div>
+                <div class="card-body">Faixas chamativas nas escadas e caminhos livres, garantindo que todos andem pela escola sem perigo.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Treino de fuga com bombeiros.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>8. Estações de Hidratação</h4>
+                    <span class="card-slogan">"Água fresca sempre limpa e menos plástico jogado no chão!"</span>
+                </div>
+                <div class="card-body">Grêmio cobrando a troca dos filtros dos bebedouros para você ter água gelada na sua própria garrafa.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Quadro avisando troca de filtro.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>9. Banheiros Dignos</h4>
+                    <span class="card-slogan">"Banheiro limpo, com trinco na porta, papel e dignidade."</span>
+                </div>
+                <div class="card-body">Blitz semanal do Grêmio nos banheiros para cobrar consertos e garantir trincos nas portas.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Campanha contra pichação.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>10. Horta "EcoAgêre"</h4>
+                    <span class="card-slogan">"Escola verde que produz temperos e recicla seu lixo!"</span>
+                </div>
+                <div class="card-body">Horta em caixotes e lixeiras coloridas para você plantar, colher e deixar a escola muito mais bonita.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Vasinhos de plantas nas janelas.</div>
+            </div>
+        </div>
+
+        <!-- EIXO 3 -->
+        <h3 class="eixo-title" id="esportes">⚽ Eixo: Esportes e Lazer</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>11. Copa e-Sports Agêre</h4>
+                    <span class="card-slogan">"O game que você joga no quarto virando troféu no colégio!"</span>
+                </div>
+                <div class="card-body">Torneio de videogame e celular no colégio para você mostrar suas habilidades jogando junto com a galera.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Campeonato de xadrez.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>12. Interclasses Justo</h4>
+                    <span class="card-slogan">"Quadra lotada, torcida cantando e todos os gêneros jogando."</span>
+                </div>
+                <div class="card-body">Jogos de quadra divididos por idades, onde meninos e meninas jogam juntos de igual para igual.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Jogos rápidos de dez minutos.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>13. Ping-pong e Pebolim</h4>
+                    <span class="card-slogan">"Bolinhas voando no recreio: agilidade rápida e disputa sadia!"</span>
+                </div>
+                <div class="card-body">Mesas de ping-pong e pebolim liberadas no intervalo para você jogar, rir e se divertir no tempo livre.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Futevôlei e embaixadinha no pátio.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>14. Torneio de Mente</h4>
+                    <span class="card-slogan">"Estratégia pura: mostre quem é o mestre do tabuleiro da escola!"</span>
+                </div>
+                <div class="card-body">Campeonato de xadrez e cubo mágico para você treinar o raciocínio rápido e ganhar medalhas.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Clube de xadrez no recreio.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>15. Gincana da Solidariedade</h4>
+                    <span class="card-slogan">"Cada ponto conquistado vira comida e agasalho para quem precisa."</span>
+                </div>
+                <div class="card-body">Competição de provas divertidas entre salas para você brincar enquanto a escola ajuda necessitados.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Feira de troca de livros.</div>
+            </div>
+        </div>
+
+        <!-- EIXO 4 -->
+        <h3 class="eixo-title" id="cultura">🎨 Eixo: Cultura e Arte</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>16. Rádio Recreio</h4>
+                    <span class="card-slogan">"Música boa pra desacelerar o estresse, escolhida por nós!"</span>
+                </div>
+                <div class="card-body">Música tocando a sua playlist no intervalo para você curtir sem ter que aguentar aquele sinal estridente.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Voz e violão no pátio.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>17. Feira Geek</h4>
+                    <span class="card-slogan">"Cosplay, quadrinhos, mangás e universos fantásticos na escola!"</span>
+                </div>
+                <div class="card-body">Um dia para cosplay, mangás e RPG onde você faz amigos e joga com quem curte as mesmas coisas.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Varal de desenhos e mangás.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>18. Mural Livre de Expressão</h4>
+                    <span class="card-slogan">"Nossa parede, nossa história: arte urbana colorindo a escola."</span>
+                </div>
+                <div class="card-body">Uma parede liberada para o grafite da galera, deixando sua arte registrada e a escola super colorida.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Painel de papel para desenhar.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>19. Batalha da Mente</h4>
+                    <span class="card-slogan">"Métrica afiada, verso consciente e ideias transformadoras."</span>
+                </div>
+                <div class="card-body">Batalha de rimas no pátio sobre história e redação, perfeita para você soltar a voz e perder a timidez.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Concurso de poesia no Insta.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>20. Festival de Talentos</h4>
+                    <span class="card-slogan">"Canto, dança, mágica ou teatro: suba no palco e brilhe!"</span>
+                </div>
+                <div class="card-body">Um show de talentos no fim do semestre para você cantar, dançar e mostrar o que sabe fazer no palco.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Shows curtos durante o recreio.</div>
+            </div>
+        </div>
+
+        <!-- EIXO 5 -->
+        <h3 class="eixo-title" id="tecnologia">📲 Eixo: Comunicação e Tecnologia</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>21. Hub Digital Agêre</h4>
+                    <span class="card-slogan">"Tudo na palma da mão: calendário de provas, avisos e matérias!"</span>
+                </div>
+                <div class="card-body">Um site super leve com as datas de todas as provas para você nunca mais esquecer de entregar trabalhos.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Mural físico e grupo no WhatsApp.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>22. Banco de Resumos</h4>
+                    <span class="card-slogan">"Estudo inteligente: resumos claros feitos de aluno para aluno."</span>
+                </div>
+                <div class="card-body">Pasta online com anotações de todo mundo para você estudar por materiais fáceis que a galera escreveu.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Pasta física na biblioteca.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>23. Achados e Perdidos Digital</h4>
+                    <span class="card-slogan">"Perdeu casaco? A foto aparece no mural no mesmo dia!"</span>
+                </div>
+                <div class="card-body">Mural online com fotos das coisas esquecidas na escola para você recuperar rapidinho.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Mesa de exposição nas sextas.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>24. Podcast & Drops</h4>
+                    <span class="card-slogan">"Informação rápida em vídeo e áudio pra você não perder nada."</span>
+                </div>
+                <div class="card-body">Vídeos curtos no estilo TikTok com notícias da escola, para você ficar sabendo dos vestibulares num piscar.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Notícias rápidas na Rádio Recreio.</div>
+            </div>
+        </div>
+
+        <!-- EIXO 6 -->
+        <h3 class="eixo-title" id="pedagogico">🎓 Eixo: Pedagógico e Futuro</h3>
+        <div class="propostas-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h4>25. Clube Empreendedor</h4>
+                    <span class="card-slogan">"Aprenda a gerenciar sua grana, criar projetos e ser independente."</span>
+                </div>
+                <div class="card-body">Encontros para aprender a lidar com dinheiro, ajudando você a organizar suas economias e projetos.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Palestras com profissionais.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>26. Clube de Debates</h4>
+                    <span class="card-slogan">"Domine a oratória, vença discussões e arrase na redação!"</span>
+                </div>
+                <div class="card-body">Discussões organizadas sobre temas polêmicos para você treinar argumentos excelentes para o ENEM.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Debates rápidos nas aulas.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>27. Missões Gamificadas</h4>
+                    <span class="card-slogan">"Evolução de todos, sem cobrança punitiva: ninguém fica pra trás."</span>
+                </div>
+                <div class="card-body">Desafios em equipe no lugar de punir pelas notas, onde todo mundo se ajuda para ganhar recompensas.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Quadro de superação na sala.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>28. Rede de Ex-Alunos</h4>
+                    <span class="card-slogan">"Quem já sentou na sua carteira ensinando o caminho do sucesso."</span>
+                </div>
+                <div class="card-body">Bate-papo com antigos alunos que já trabalham para você pegar dicas reais sobre como entrar na faculdade.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Painel com fotos de formados.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>29. Pelotão das Olimpíadas</h4>
+                    <span class="card-slogan">"Conquistar medalha, garantir vaga na faculdade e orgulho!"</span>
+                </div>
+                <div class="card-body">Grupos de estudo rápidos para olimpíadas de exatas que ajudam a ganhar medalhas que valem vaga direta.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Desafio semanal no pátio.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4>30. Oficinas de Emprego</h4>
+                    <span class="card-slogan">"Saia da escola pronto para conquistar sua primeira vaga."</span>
+                </div>
+                <div class="card-body">Aulas práticas de como fazer um currículo e passar em entrevistas para você ser Jovem Aprendiz.</div>
+                <div class="card-plan-b"><strong>Plano B:</strong> Guias e modelos de currículo.</div>
+            </div>
+        </div>
+
+        <!-- Botão Mais Propostas -->
+        <div class="btn-more-container reveal">
+            <a href="https://sites.google.com/view/chapa-agre/proposta-e-bases/todas-as-propostas" target="_blank" class="btn-more">
+                Ver Todas as Nossas Propostas Completas 🚀
+            </a>
+        </div>
+
+        <!-- Ciência Por Trás das Propostas -->
+        <section class="ciencia reveal">
+            <h3>🔬 Por Que Funciona? (Nossa Base Científica)</h3>
+            <p style="color: var(--text-sub); margin-bottom: 2rem;">Para garantir que a direção escolar e os professores apoiem nossos projetos, embasamos tudo nas mais modernas pesquisas em educação e convivência, tudo alinhado ao Estatuto Padrão da SEDUC/SP.</p>
+            
+            <div class="ciencia-grid">
+                <div class="ciencia-item">
+                    <strong>🎨 Cores e Música</strong>
+                    Placas visuais (wayfinding) e música ambiente diminuem o estresse, evitam correrias e ajudam alunos com TDAH e Autismo a focar melhor, baseado na Neuroarquitetura e Psicologia Ambiental.
+                </div>
+                <div class="ciencia-item">
+                    <strong>🎮 Games e Esportes</strong>
+                    Jogos eletrônicos e esportes mistos ensinam trabalho em equipe e rapidez de raciocínio, aumentando o pertencimento escolar através da Sociologia do Esporte e E-sports Pedagógicos.
+                </div>
+                <div class="ciencia-item">
+                    <strong>🤝 Colaboração x Punição</strong>
+                    Desafios em equipe (Missões Gamificadas) e ajuda mútua funcionam infinitamente melhor para aumentar as notas do que punir uma sala inteira, segundo a Teoria da Autodeterminação (Deci & Ryan).
+                </div>
+                <div class="ciencia-item">
+                    <strong>🌱 Arte e Natureza</strong>
+                    A Horta "EcoAgêre" e espaços de pintura acalmam os estudantes, reduzem atritos e diminuem a tensão escolar e vandalismo através do Efeito Biofílico e da Justiça Restaurativa.
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Botão Fixo Instagram -->
+    <a href="https://instagram.com/gremioaegre" target="_blank" class="fab-insta" title="Siga nosso Instagram!">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+    </a>
+
+    <footer>
+        <h2>CHAPA AEGRE</h2>
+        <p><strong>Escola Estadual Maurício Antunes Ferraz</strong></p>
+        <p style="font-size: 0.85rem; margin-top: 15px;">Campanha baseada na Lei Federal 7.398/85 | Lei Estadual SP 15.667/2015</p>
+    </footer>
+
+    <!-- Script para Animações Fluídas (Scroll Reveal) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const animatedElements = document.querySelectorAll('.card, .eixo-title, .hero, .cronograma, .ciencia, .victory-card');
+            
+            animatedElements.forEach(el => el.classList.add('reveal'));
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('active');
+                        }, index * 50);
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -40px 0px"
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
