@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGRE | Buscador de Propostas</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ background:#062632;color:white;
+ font-family:Arial,sans-serif;
+}
+main{max-width:800px;margin:auto}
+header{padding:15px 0 22px}
+h1{color:#34D399;margin-bottom:5px}
+.sub{color:#b5cbd0}
+.panel,.card{
+ background:#0B3C4D;padding:17px;
+ border-radius:12px;margin-bottom:13px;
+}
+input,select{
+ width:100%;padding:14px;margin:7px 0;
+ border-radius:8px;border:1px solid #286477;
+ background:#062632;color:white;font-size:16px;
+}
+#contador{color:#34D399;margin:18px 0;font-weight:bold}
+.card{border-left:4px solid #34D399}
+.card h3{margin:9px 0}
+.info{font-size:13px;color:#b5cbd0;line-height:1.7}
+button{
+ width:100%;padding:14px;
+ background:#34D399;color:#062632;
+ border:0;border-radius:8px;
+ font-weight:bold;font-size:15px;margin:8px 0;
+}
+button.secondary{
+ background:#174B5C;color:white;
+ border:1px solid #286477;
+}
+#diagnostico{
+ background:#102F39;padding:12px;
+ border-radius:8px;color:#b5cbd0;
+ font-size:13px;overflow-wrap:anywhere;
+}
+footer{text-align:center;color:#8caeb8;padding:25px;font-size:12px}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>🔎 AEGRE | Buscador</h1>
+<div class="sub">Central de consulta de propostas do Grêmio Estudantil.</div>
+</header>
+
+<section class="panel">
+<input id="busca" type="search"
+placeholder="Digite número ou palavra-chave...">
+
+<select id="eixo">
+<option value="">Todos os eixos</option>
+</select>
+
+<select id="coord">
+<option value="">Todas as coordenações</option>
+</select>
+
+<button class="secondary" onclick="iniciar()">↻ Atualizar propostas</button>
+</section>
+
+<div id="contador">Conectando...</div>
+<div id="resultados"></div>
+<button id="mais" hidden>Carregar mais propostas</button>
+
+<section class="panel">
+<strong>Diagnóstico do sistema</strong>
+<p id="diagnostico">Aguardando conexão...</p>
+</section>
+
+<footer>
+AEGRE • Grêmio Estudantil 2027
+</footer>
+
+</main>
+
+<script>
+const URL =
+"https://cdn.jsdelivr.net/gh/gegpbrasil/Gr-mioAegre@main/propostas_aegre.json";
+
+let propostas=[];
+let filtradas=[];
+let exibidas=0;
+const LIMITE=20;
+
+const $=id=>document.getElementById(id);
+
+function normalizar(v){
+ return String(v??"").normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"")
+ .toLowerCase();
+}
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function iniciar(){
+ $("diagnostico").textContent="Conectando ao servidor...";
+ $("contador").textContent="Carregando propostas...";
+ $("resultados").innerHTML="";
+ $("mais").hidden=true;
+
+ try{
+  const resposta=await fetch(URL+"?t="+Date.now());
+
+  if(!resposta.ok)
+   throw new Error("Servidor HTTP: "+resposta.status);
+
+  let texto=await resposta.text();
+  texto=texto.replace(/\p{Cf}/gu,"");
+
+  const dados=JSON.parse(texto);
+
+  propostas=Array.isArray(dados)?dados:dados.propostas;
+
+  if(!Array.isArray(propostas))
+   throw new Error("Estrutura do JSON não reconhecida.");
+
+  $("eixo").innerHTML='<option value="">Todos os eixos</option>';
+  $("coord").innerHTML='<option value="">Todas as coordenações</option>';
+
+  [...new Set(propostas.map(p=>p.eixo).filter(Boolean))]
+   .sort().forEach(v=>$("eixo").add(new Option(v,v)));
+
+  [...new Set(propostas.map(p=>p.coordenacao).filter(Boolean))]
+   .sort().forEach(v=>$("coord").add(new Option(v,v)));
+
+  $("diagnostico").textContent=
+   "🟢 Conectado! "+propostas.length+" propostas recebidas.";
+
+  filtrar();
+
+ }catch(e){
+  $("contador").textContent="Falha ao carregar propostas.";
+  $("diagnostico").textContent=
+   "🔴 Erro: "+e.message+
+   " | Verifique a internet ou tente atualizar.";
+  console.error(e);
+ }
+}
+
+function filtrar(){
+ const termo=normalizar($("busca").value);
+ const fEixo=$("eixo").value;
+ const fCoord=$("coord").value;
+
+ filtradas=propostas.filter(p=>{
+  const texto=normalizar(
+   p.numero+" "+p.titulo+" "+p.eixo+" "+p.coordenacao
+  );
+
+  return texto.includes(termo)&&
+   (!fEixo||p.eixo===fEixo)&&
+   (!fCoord||p.coordenacao===fCoord);
+ });
+
+ exibidas=0;
+ $("resultados").innerHTML="";
+
+ $("contador").textContent=
+ filtradas.length+" de "+propostas.length+" propostas encontradas";
+
+ if(!filtradas.length){
+  $("resultados").innerHTML="<p>Nenhuma proposta encontrada.</p>";
+  $("mais").hidden=true;
+  return;
+ }
+
+ carregarMais();
+}
+
+function carregarMais(){
+ const lote=filtradas.slice(exibidas,exibidas+LIMITE);
+
+ lote.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+
+  card.innerHTML=`
+   <div class="info">PROPOSTA Nº ${esc(p.numero)}</div>
+   <h3>${esc(p.titulo)}</h3>
+   <div class="info">
+    📁 ${esc(p.eixo)}<br>
+    👥 ${esc(p.coordenacao)}
+   </div>`;
+
+  $("resultados").appendChild(card);
+ });
+
+ exibidas+=lote.length;
+ $("mais").hidden=exibidas>=filtradas.length;
+}
+
+$("busca").addEventListener("input",filtrar);
+$("eixo").addEventListener("change",filtrar);
+$("coord").addEventListener("change",filtrar);
+$("mais").addEventListener("click",carregarMais);
+
+iniciar();
+</script>
+</body>
+</html>
